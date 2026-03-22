@@ -1,42 +1,88 @@
 import React, { Component } from 'react'
 import styled from 'styled-components'
 import chroma from 'chroma-js'
-import { withStore, SwatchHeader, Title } from './../components'
+import { SwatchHeader, Title } from './../components'
 import { flexColumn, flexRow, flexRowWrap, media, ButtonLink, bigType, mediumType, smallType, microType, ComboTitle } from './../styles'
 import { spacing, colors, breakpoints } from './../styles/theme.json'
 import { allSikkensColors } from './../colors/sikkens'
 import { levisColors } from './../colors/levis'
 import { findClosestWada, matchQuality } from './../colors/colorMatch'
 import { accToHex, parseACC } from './../colors/acc'
+import { replace } from 'connected-react-router'
+import { connect } from 'react-redux'
+
+function getParams(search) {
+  const params = new URLSearchParams(search)
+  return {
+    q: params.get('q') || '',
+    tab: params.get('tab') || 'sikkens',
+    selected: params.get('selected') || ''
+  }
+}
 
 class SikkensLookup extends Component {
   constructor(props) {
     super(props)
+    const { q, tab, selected } = getParams(props.router.location.search)
     this.state = {
-      query: '',
+      query: q,
       selectedColor: null,
       matches: [],
       browsing: true,
-      activeCollection: 'sikkens' // 'sikkens' or 'levis'
+      activeCollection: tab
     }
+    // Restore selected color + matches from URL on mount
+    this._initialSelected = selected
+    this._initialQuery = q
   }
 
-  handleSearch(value) {
-    this.setState({ query: value })
-    const parsed = parseACC(value)
-    if (parsed) {
-      const hex = accToHex(value)
-      if (hex) {
-        const wadaColors = this.props.color_data.color_list_flat
-        const matches = findClosestWada(hex, wadaColors, 5)
-        this.setState({ selectedColor: { code: value.toUpperCase(), hex }, matches, browsing: false })
+  componentDidMount() {
+    if (this._initialSelected) {
+      // Find the color in our collections
+      const all = [...allSikkensColors, ...levisColors]
+      const found = all.find(c => c.code === this._initialSelected)
+      if (found) {
+        this.selectColor(found, true)
         return
       }
     }
-    this.setState({ selectedColor: null, matches: [], browsing: value.length === 0 })
+    if (this._initialQuery && this.state.activeCollection === 'sikkens') {
+      this.handleSearch(this._initialQuery, true)
+    }
   }
 
-  selectColor(paintColor) {
+  updateURL(query, tab, selected) {
+    const params = new URLSearchParams()
+    if (query) params.set('q', query)
+    if (tab) params.set('tab', tab)
+    if (selected) params.set('selected', selected)
+    const search = params.toString()
+    this.props.dispatch(replace(`/akzonobel${search ? '?' + search : ''}`))
+  }
+
+  handleSearch(value, skipURL) {
+    this.setState({ query: value })
+
+    if (this.state.activeCollection === 'sikkens') {
+      const parsed = parseACC(value)
+      if (parsed) {
+        const hex = accToHex(value)
+        if (hex) {
+          const wadaColors = this.props.color_data.color_list_flat
+          const matches = findClosestWada(hex, wadaColors, 5)
+          this.setState({ selectedColor: { code: value.toUpperCase(), hex }, matches, browsing: false })
+          if (!skipURL) this.updateURL(value, this.state.activeCollection, value.toUpperCase())
+          return
+        }
+      }
+    }
+
+    // For Levis (or non-matching Sikkens input): keep browsing so the grid filters
+    this.setState({ selectedColor: null, matches: [], browsing: true })
+    if (!skipURL) this.updateURL(value, this.state.activeCollection, '')
+  }
+
+  selectColor(paintColor, skipURL) {
     const wadaColors = this.props.color_data.color_list_flat
     const matches = findClosestWada(paintColor.hex, wadaColors, 5)
     this.setState({
@@ -45,6 +91,12 @@ class SikkensLookup extends Component {
       matches,
       browsing: false
     })
+    if (!skipURL) this.updateURL(paintColor.code, this.state.activeCollection, paintColor.code)
+  }
+
+  switchCollection(tab) {
+    this.setState({ activeCollection: tab, query: '', selectedColor: null, matches: [], browsing: true })
+    this.updateURL('', tab, '')
   }
 
   render() {
@@ -109,13 +161,13 @@ class SikkensLookup extends Component {
             <CollectionTabs>
               <CollectionTab
                 active={activeCollection === 'sikkens'}
-                onClick={() => this.setState({ activeCollection: 'sikkens', query: '', selectedColor: null, matches: [], browsing: true })}
+                onClick={() => this.switchCollection('sikkens')}
               >
                 Sikkens 5051
               </CollectionTab>
               <CollectionTab
                 active={activeCollection === 'levis'}
-                onClick={() => this.setState({ activeCollection: 'levis', query: '', selectedColor: null, matches: [], browsing: true })}
+                onClick={() => this.switchCollection('levis')}
               >
                 Levis
               </CollectionTab>
@@ -140,7 +192,7 @@ class SikkensLookup extends Component {
   }
 }
 
-export default withStore(SikkensLookup)
+export default connect(state => state)(SikkensLookup)
 
 // STYLES
 const PageWrapper = styled.div`

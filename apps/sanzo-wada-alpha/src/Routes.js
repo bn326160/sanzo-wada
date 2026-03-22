@@ -11,7 +11,7 @@ export default function () {
       <Route exact path={'/list'} component={Landing}/>
       <Route exact path={'/combos'} component={Landing}/>
       <Route exact path={'/about'} component={About}/>
-      <Route exact path={'/sikkens'} component={SikkensLookup}/>
+      <Route exact path={'/akzonobel'} component={SikkensLookup}/>
       <Route exact path={'/swatch/:slug'} component={props => <Swatch {...props}/>}/>
       <Route exact path={'/combination/:slug'} component={props => <Combination {...props}/>}/>
     </Document>
