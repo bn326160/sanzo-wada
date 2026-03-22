@@ -21,18 +21,33 @@ const filterSwatchData = (data, pageSlug) => {
   return swatch
 }
 
+const buildCombinationColors = (comboIds, allSwatches) => {
+  return comboIds.map(comboId => {
+    const colors = allSwatches.filter(s => s.combinations.includes(comboId))
+    return {
+      id: comboId,
+      colors: colors.map(c => ({ hex: c.hex, name: c.name, slug: c.slug }))
+    }
+  })
+}
+
 export default (InnerComponent) => {
   class SwatchWrapper extends Component {
     constructor(props){
       super(props)
       this.state = {
-        swatch: null
+        swatch: null,
+        combinationColors: []
       }
     }
     componentWillMount(){
+      const swatch = filterSwatchData(
+        this.props.swatches, this.props.slug
+      )
       this.setState({
-        swatch: filterSwatchData(
-          this.props.swatches, this.props.slug
+        swatch,
+        combinationColors: buildCombinationColors(
+          swatch.combinations, this.props.swatches
         )
       })
     }
@@ -40,6 +55,7 @@ export default (InnerComponent) => {
       return (
         <InnerComponent
           {...this.state.swatch}
+          combinationColors={this.state.combinationColors}
         />
       )
     }

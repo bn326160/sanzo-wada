@@ -1,13 +1,15 @@
 import React from 'react'
 import styled from 'styled-components'
 import chroma from 'chroma-js'
+import { Link } from 'react-router-dom'
 import { swatchData, SwatchHeader, CopyHex } from './../components'
-import { flexColumn, flexRow, ComboLink, ComboHex, bigType, ComboTitle, smallType, microType, media } from './../styles'
+import { flexColumn, flexRow, ComboHex, ComboTitle, smallType, microType, media } from './../styles'
 import { spacing, colors } from './../styles/theme.json'
 import { findClosestPaint, matchQuality } from './../colors/colorMatch'
 
 const Swatch = (props) => {
   const paintMatches = props.hex ? findClosestPaint(props.hex, 5) : []
+  const textColor = props.hex && chroma.contrast(props.hex, colors.grey) > 2 ? colors.grey : colors.black
   return (
     <React.Fragment>
       <SwatchHeader>
@@ -20,11 +22,18 @@ const Swatch = (props) => {
       </SwatchHeader>
       <SwatchSection style={{ backgroundColor: props.hex }} hex={props.hex}>
         <ComboHeader><span>Combinations:</span></ComboHeader>
-        <ComboList>
-          {props.combinations.map((combo, i) =>
-            <ComboLink to={`/combination/${combo}`} key={`${props.slug}-${combo}`} hex={props.hex}>{combo}</ComboLink>
+        <ComboGrid>
+          {(props.combinationColors || []).map((combo) =>
+            <ComboCard key={`${props.slug}-combo-${combo.id}`} to={`/combination/${combo.id}`} textColor={textColor}>
+              <ComboCardNumber textColor={textColor}>#{combo.id}</ComboCardNumber>
+              <ComboColorBar>
+                {combo.colors.map((c, j) =>
+                  <ComboColorSlice key={`${combo.id}-${j}`} style={{ backgroundColor: c.hex }} title={c.name} />
+                )}
+              </ComboColorBar>
+            </ComboCard>
           )}
-        </ComboList>
+        </ComboGrid>
         {paintMatches.length > 0 && (
           <SikkensSection>
             <ComboHeader><span>Closest Paint Colors:</span></ComboHeader>
@@ -65,14 +74,53 @@ const SwatchSection = styled.section`
   }
 `
 
-const ComboList = styled.menu`
-  ${flexColumn};
+const ComboGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: ${spacing.micro_pad};
   padding: 0 ${spacing.single_pad};
+  ${media.small`
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: ${spacing.micro_pad};
+  `}
+`
+
+const ComboCard = styled(Link)`
+  ${flexColumn};
+  text-decoration: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.12);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+`
+
+const ComboCardNumber = styled.span`
+  ${smallType};
+  padding: ${spacing.micro_pad};
+  text-align: center;
+  color: ${(props) => props.textColor} !important;
+`
+
+const ComboColorBar = styled.div`
+  ${flexRow};
+  width: 100%;
+  height: 2rem;
+`
+
+const ComboColorSlice = styled.div`
+  flex: 1;
+  height: 100%;
 `
 
 const ComboHeader = styled.h2`
-  ${bigType};
+  ${smallType};
   padding: 0 ${spacing.single_pad} ${spacing.single_pad};
+  text-transform: uppercase;
+  letter-spacing: 2px;
 `
 
 const SikkensSection = styled.div`
