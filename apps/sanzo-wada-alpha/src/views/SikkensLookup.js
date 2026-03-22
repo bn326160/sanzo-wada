@@ -15,7 +15,7 @@ function getParams(search) {
   const params = new URLSearchParams(search)
   return {
     q: params.get('q') || '',
-    tab: params.get('tab') || 'sikkens',
+    tab: params.get('tab') || 'levis',
     selected: params.get('selected') || ''
   }
 }
@@ -160,16 +160,16 @@ class SikkensLookup extends Component {
           <BrowseSection>
             <CollectionTabs>
               <CollectionTab
-                active={activeCollection === 'sikkens'}
-                onClick={() => this.switchCollection('sikkens')}
-              >
-                Sikkens 5051
-              </CollectionTab>
-              <CollectionTab
                 active={activeCollection === 'levis'}
                 onClick={() => this.switchCollection('levis')}
               >
                 Levis
+              </CollectionTab>
+              <CollectionTab
+                active={activeCollection === 'sikkens'}
+                onClick={() => this.switchCollection('sikkens')}
+              >
+                Sikkens 5051
               </CollectionTab>
             </CollectionTabs>
             <SikkensGrid>
