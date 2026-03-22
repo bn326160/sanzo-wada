@@ -20,13 +20,23 @@ const returnSlug = (title) => {
   return title.replace('/', '').replace(/\s+/g, '-').toLowerCase()
 }
 
-export default (swatches) => {
+export default (swatches, precomputedByIndex) => {
   let colorList = []
   swatches.forEach((e, i) => {
-    const hex = chroma.cmyk(cv(e.cmyk))
-    const rgb = chroma(hex).rgb()
+    const index = i + 1
+    const precomputed = precomputedByIndex && precomputedByIndex[index]
+
+    let hex, rgb
+    if (precomputed) {
+      hex = precomputed.hex
+      rgb = precomputed.rgb_array
+    } else {
+      hex = chroma.cmyk(cv(e.cmyk)).hex()
+      rgb = chroma(hex).rgb()
+    }
+
     const colorObject = {
-      "index": i + 1,
+      "index": index,
       "name": e.name,
       "slug": returnSlug(e.name),
       "cmyk_array": e.cmyk,
