@@ -5,6 +5,7 @@ import { withStore, SwatchHeader, Title } from './../components'
 import { flexColumn, flexRow, flexRowWrap, media, ButtonLink, bigType, mediumType, smallType, microType, ComboTitle } from './../styles'
 import { spacing, colors, breakpoints } from './../styles/theme.json'
 import { allSikkensColors } from './../colors/sikkens'
+import { levisColors } from './../colors/levis'
 import { findClosestWada, matchQuality } from './../colors/colorMatch'
 import { accToHex, parseACC } from './../colors/acc'
 
@@ -15,7 +16,8 @@ class SikkensLookup extends Component {
       query: '',
       selectedColor: null,
       matches: [],
-      browsing: true
+      browsing: true,
+      activeCollection: 'sikkens' // 'sikkens' or 'levis'
     }
   }
 
@@ -34,40 +36,42 @@ class SikkensLookup extends Component {
     this.setState({ selectedColor: null, matches: [], browsing: value.length === 0 })
   }
 
-  selectSikkens(sikkensColor) {
+  selectColor(paintColor) {
     const wadaColors = this.props.color_data.color_list_flat
-    const matches = findClosestWada(sikkensColor.hex, wadaColors, 5)
+    const matches = findClosestWada(paintColor.hex, wadaColors, 5)
     this.setState({
-      query: sikkensColor.code,
-      selectedColor: sikkensColor,
+      query: paintColor.code,
+      selectedColor: paintColor,
       matches,
       browsing: false
     })
   }
 
   render() {
-    const { query, selectedColor, matches, browsing } = this.state
+    const { query, selectedColor, matches, browsing, activeCollection } = this.state
     const isDesktop = this.props.resize_state.window_width >= breakpoints.desktop
 
-    // Filter Sikkens grid by typed query
-    const filteredSikkens = query.length > 0 && browsing === false
-      ? allSikkensColors
+    const activeColors = activeCollection === 'sikkens' ? allSikkensColors : levisColors
+
+    // Filter grid by typed query
+    const filteredColors = query.length > 0 && browsing === false
+      ? activeColors
       : query.length > 0
-        ? allSikkensColors.filter(c => c.code.toLowerCase().includes(query.toLowerCase()))
-        : allSikkensColors
+        ? activeColors.filter(c => c.code.toLowerCase().includes(query.toLowerCase()))
+        : activeColors
 
     return (
       <React.Fragment>
         <SwatchHeader>
-          <ComboTitle>Sikkens Lookup</ComboTitle>
+          <ComboTitle>Paint Color Lookup</ComboTitle>
         </SwatchHeader>
 
         <PageWrapper>
           <SearchSection>
-            <SearchLabel>Enter a Sikkens ACC code:</SearchLabel>
+            <SearchLabel>{activeCollection === 'sikkens' ? 'Enter a Sikkens ACC code:' : 'Search Levis colors:'}</SearchLabel>
             <SearchInput
               type="text"
-              placeholder="e.g. F3.10.80"
+              placeholder={activeCollection === 'sikkens' ? 'e.g. F3.10.80' : 'e.g. Clear Blue A10'}
               value={query}
               onChange={(e) => this.handleSearch(e.target.value)}
               autoFocus
@@ -102,17 +106,30 @@ class SikkensLookup extends Component {
           )}
 
           <BrowseSection>
-            <SectionTitle>Sikkens 5051 Collection:</SectionTitle>
+            <CollectionTabs>
+              <CollectionTab
+                active={activeCollection === 'sikkens'}
+                onClick={() => this.setState({ activeCollection: 'sikkens', query: '', selectedColor: null, matches: [], browsing: true })}
+              >
+                Sikkens 5051
+              </CollectionTab>
+              <CollectionTab
+                active={activeCollection === 'levis'}
+                onClick={() => this.setState({ activeCollection: 'levis', query: '', selectedColor: null, matches: [], browsing: true })}
+              >
+                Levis
+              </CollectionTab>
+            </CollectionTabs>
             <SikkensGrid>
-              {filteredSikkens.map(sc => (
+              {filteredColors.map(sc => (
                 <SikkensTile
-                  key={sc.code}
+                  key={`${sc.collection}-${sc.code}`}
                   style={{ backgroundColor: sc.hex }}
-                  onClick={() => this.selectSikkens(sc)}
+                  onClick={() => this.selectColor(sc)}
                   title={sc.code}
                   active={selectedColor && selectedColor.code === sc.code}
                 >
-                  <TileLabel hex={sc.hex}>{sc.code}</TileLabel>
+                  <TileLabel hex={sc.hex}>{activeCollection === 'levis' ? sc.name.replace(/^(Clear|Shady)\s/, '') : sc.code}</TileLabel>
                 </SikkensTile>
               ))}
             </SikkensGrid>
@@ -267,6 +284,27 @@ const MatchDelta = styled.span`
 
 const BrowseSection = styled.div`
   ${flexColumn};
+`
+
+const CollectionTabs = styled.div`
+  ${flexRow};
+  gap: ${spacing.micro_pad};
+  margin-bottom: ${spacing.single_pad};
+`
+
+const CollectionTab = styled.button`
+  ${smallType};
+  font-weight: 700;
+  padding: ${spacing.micro_pad} ${spacing.single_pad};
+  border: 2px solid ${props => props.active ? colors.black : colors.grey};
+  border-radius: 4px;
+  background: ${props => props.active ? colors.black : 'transparent'};
+  color: ${props => props.active ? '#ffffff' : colors.black};
+  cursor: pointer;
+  transition: all 150ms ease;
+  &:hover {
+    border-color: ${colors.black};
+  }
 `
 
 const SikkensGrid = styled.div`

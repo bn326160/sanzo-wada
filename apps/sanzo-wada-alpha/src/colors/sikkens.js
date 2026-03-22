@@ -1,4 +1,5 @@
 import { accToHex, accToRgb, accToSlug } from './acc'
+import { levisColors } from './levis'
 
 // Sikkens 5051 collection — 161 professional colors organized in 23 strips
 // Each entry: [ACC code, Sikkens page ID] — IDs are required for working URLs
@@ -76,7 +77,8 @@ function buildSikkensColors(entries, collection) {
 // Pre-built color arrays
 export const sikkens5051 = buildSikkensColors(SIKKENS_5051, '5051')
 
-// All Sikkens colors (for matching). Start with 5051, extend later.
+// All paint colors (Sikkens + Levis) for matching
 export const allSikkensColors = [...sikkens5051]
+export const allPaintColors = [...sikkens5051, ...levisColors]
 
-export default allSikkensColors
+export default allPaintColors

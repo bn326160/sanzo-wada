@@ -4,10 +4,10 @@ import chroma from 'chroma-js'
 import { swatchData, SwatchHeader, CopyHex } from './../components'
 import { flexColumn, flexRow, ComboLink, ComboHex, bigType, ComboTitle, smallType, microType, media } from './../styles'
 import { spacing, colors } from './../styles/theme.json'
-import { findClosestSikkens, matchQuality } from './../colors/colorMatch'
+import { findClosestPaint, matchQuality } from './../colors/colorMatch'
 
 const Swatch = (props) => {
-  const sikkensMatches = props.hex ? findClosestSikkens(props.hex, 5) : []
+  const paintMatches = props.hex ? findClosestPaint(props.hex, 5) : []
   return (
     <React.Fragment>
       <SwatchHeader>
@@ -25,16 +25,21 @@ const Swatch = (props) => {
             <ComboLink to={`/combination/${combo}`} key={`${props.slug}-${combo}`} hex={props.hex}>{combo}</ComboLink>
           )}
         </ComboList>
-        {sikkensMatches.length > 0 && (
+        {paintMatches.length > 0 && (
           <SikkensSection>
-            <ComboHeader><span>Closest Sikkens Colors:</span></ComboHeader>
+            <ComboHeader><span>Closest Paint Colors:</span></ComboHeader>
             <SikkensGrid>
-              {sikkensMatches.map((match, i) => (
-                <SikkensCard key={match.code} href={match.url} target="_blank" rel="noopener noreferrer">
+              {paintMatches.map((match, i) => (
+                <SikkensCard
+                  key={`${match.collection}-${match.code}`}
+                  href={match.url || undefined}
+                  target={match.url ? '_blank' : undefined}
+                  rel={match.url ? 'noopener noreferrer' : undefined}
+                >
                   <SikkensPreview style={{ backgroundColor: match.hex }} />
                   <SikkensInfo hex={props.hex}>
                     <SikkensCode>{match.code}</SikkensCode>
-                    <SikkensMeta>ΔE {match.deltaE} · {matchQuality(match.deltaE)}</SikkensMeta>
+                    <SikkensMeta>{match.collection === 'levis' ? 'Levis' : 'Sikkens 5051'} · ΔE {match.deltaE} · {matchQuality(match.deltaE)}</SikkensMeta>
                   </SikkensInfo>
                 </SikkensCard>
               ))}
