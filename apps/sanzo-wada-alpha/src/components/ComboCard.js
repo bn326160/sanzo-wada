@@ -18,14 +18,12 @@ const ThreeColorLayout = ({ comboColors }) =>
   </Row>
 
 const FourColorLayout = ({ comboColors }) =>
-  <Column>
-    <LandscapeRect style={{ backgroundColor: comboColors[0].hex }} />
-    <Row>
-      <Rect style={{ backgroundColor: comboColors[1].hex }} />
-      <Rect style={{ backgroundColor: comboColors[2].hex }} />
-    </Row>
-    <LandscapeRect style={{ backgroundColor: comboColors[3].hex }} />
-  </Column>
+  <FourGrid>
+    <GridCell style={{ backgroundColor: comboColors[0].hex, gridColumn: '2 / 4', gridRow: '1' }} />
+    <GridCell style={{ backgroundColor: comboColors[1].hex, gridColumn: '1 / 3', gridRow: '2' }} />
+    <GridCell style={{ backgroundColor: comboColors[2].hex, gridColumn: '3 / 5', gridRow: '2' }} />
+    <GridCell style={{ backgroundColor: comboColors[3].hex, gridColumn: '2 / 4', gridRow: '3' }} />
+  </FourGrid>
 
 const ComboCard = ({ id, colors: comboColors }) => {
   const count = comboColors.length
@@ -70,23 +68,18 @@ const Row = styled.div`
   width: 100%;
 `
 
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-`
-
 const Square = styled.div`
   flex: 1;
   aspect-ratio: 1;
 `
 
-const LandscapeRect = styled.div`
+const FourGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 1fr);
   width: 100%;
-  aspect-ratio: 2 / 1;
 `
 
-const Rect = styled.div`
-  flex: 1;
-  aspect-ratio: 1;
+const GridCell = styled.div`
+  aspect-ratio: 2 / 1;
 `

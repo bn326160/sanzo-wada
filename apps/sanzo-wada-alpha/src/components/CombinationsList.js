@@ -33,7 +33,7 @@ const ListWrapper = styled.ul`
 
 const CardItem = styled.li`
   width: 80%;
-  margin-bottom: ${spacing.double_pad};
+  margin-bottom: 12rem;
   &:last-child {
     margin-bottom: 0;
   }
