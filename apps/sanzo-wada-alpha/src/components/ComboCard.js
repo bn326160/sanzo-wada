@@ -25,21 +25,35 @@ const FourColorLayout = ({ comboColors }) =>
     <GridCell style={{ backgroundColor: comboColors[3].hex, gridColumn: '2 / 4', gridRow: '3' }} />
   </FourGrid>
 
-const ComboCard = ({ id, colors: comboColors }) => {
+const ComboCard = ({ id, colors: comboColors, starred, onToggleStar }) => {
   const count = comboColors.length
+  const handleStar = (e) => {
+    e.preventDefault()
+    onToggleStar(id)
+  }
   return (
-    <CardLink to={`/combination/${id}`}>
-      <ComboId>{id}</ComboId>
-      {count === 2 && <TwoColorLayout comboColors={comboColors} />}
-      {count === 3 && <ThreeColorLayout comboColors={comboColors} />}
-      {count >= 4 && <FourColorLayout comboColors={comboColors} />}
-    </CardLink>
+    <CardWrapper>
+      <CardLink to={`/combination/${id}`}>
+        <ComboId>{id}</ComboId>
+        {count === 2 && <TwoColorLayout comboColors={comboColors} />}
+        {count === 3 && <ThreeColorLayout comboColors={comboColors} />}
+        {count >= 4 && <FourColorLayout comboColors={comboColors} />}
+      </CardLink>
+      <StarButton onClick={handleStar} title={starred ? 'Unstar' : 'Star'}>
+        {starred ? '★' : '☆'}
+      </StarButton>
+    </CardWrapper>
   )
 }
 
 export default ComboCard
 
 // STYLES
+const CardWrapper = styled.div`
+  position: relative;
+  width: 100%;
+`
+
 const CardLink = styled(Link)`
   display: block;
   position: relative;
@@ -49,6 +63,23 @@ const CardLink = styled(Link)`
   will-change: opacity;
   &:hover {
     opacity: 0.85;
+  }
+`
+
+const StarButton = styled.button`
+  position: absolute;
+  top: ${spacing.micro_pad};
+  right: ${spacing.micro_pad};
+  z-index: 2;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 2rem;
+  line-height: 1;
+  color: ${colors.med_grey};
+  transition: transform 200ms ease;
+  &:hover {
+    transform: scale(1.2);
   }
 `
 
