@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom'
-import { createBrowserHistory } from 'history'
+import { createHashHistory } from 'history'
 import { routerMiddleware, connectRouter } from 'connected-react-router'
 import { createStore, compose, applyMiddleware } from 'redux'
 import { Provider } from 'react-redux'
@@ -19,7 +19,7 @@ mixin(_, {
 })
 
 // ROUTER & REDUX
-const history = createBrowserHistory()
+const history = createHashHistory()
 
 const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose
 const store = createStore(

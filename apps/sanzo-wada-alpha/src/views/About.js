@@ -32,7 +32,7 @@ export default () =>
             <br/>Design & Development: <a href="https://dain.kim">Dain Blodorn Kim</a>
             <br/>Biography: <a href="http://ianlynam.com/about/">Ian Lynam</a>
             <br/>Github Repository: <a href="https://github.com/dblodorn/sanzo-wada">https://github.com/dblodorn/sanzo-wada</a>
-            <br/>Open Source Contributions: <a href="https://github.com/paolotremadio">Paolo Tremadio</a>, <a href="https://github.com/mattdesl">Matt DesLauriers</a>, <a href="https://github.com/fand">Takayosi Amagi</a>
+            <br/>Open Source Contributions: <a href="https://github.com/paolotremadio">Paolo Tremadio</a>, <a href="https://github.com/mattdesl">Matt DesLauriers</a>, <a href="https://github.com/fand">Takayosi Amagi</a>, <a href="https://github.com/bn326160">Bram Beirens</a>
             <br/>Related Projects: <a href="https://github.com/jmaasch/sanzo">R Package for Data Visualization</a> by <a href="https://github.com/jmaasch">Jacqueline Maasch</a>
           </p>
         </AboutCopy>

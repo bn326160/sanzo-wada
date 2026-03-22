@@ -8,11 +8,15 @@ Major thanks to [@gka](https://github.com/gka) for authoring the amazing color m
 
 -----
 
-## Roadmap
-+ Translate Colors / intro to Japanese.
-+ Allow user to make a list of favorites and save to data uri for sharing etc.
+## Changelog
 
-### If you have thoughts on interesting features that could be added please leave a note in [issues!](https://github.com/dblodorn/sanzo-wada/issues/2)
+### v1.1.0
++ Improved color accuracy with better perceptual CMYK → RGB conversions using precomputed ICC profile values
++ Added AkzoNobel (Sikkens/Levis) color lookup feature with closest color matching
++ Added combination browser with visual color preview grid on the landing page
++ Added filtering by color count and starring/favoriting combinations
++ Redesigned swatch detail view with combination grid previews
++ Refactored landing page and routing for cleaner navigation
 
 -----
 

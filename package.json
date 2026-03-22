@@ -1,8 +1,15 @@
 {
   "name": "sanzo-wada",
-  "version": "1.0.0",
-  "description": "",
+  "version": "1.1.0",
+  "description": "A color palette web app based on Wada Sanzō's A Dictionary of Color Combinations",
   "main": "index.js",
+  "contributors": [
+    "Dain Blodorn Kim",
+    "Paolo Tremadio",
+    "Matt DesLauriers",
+    "Takayosi Amagi",
+    "Bram Beirens"
+  ],
   "scripts": {
     "dev:alpha": "pnpm cd apps/sanzo-wada-alpha && turbo run dev",
     "build:alpha": "pnpm cd apps/sanzo-wada-alpha && turbo run build",

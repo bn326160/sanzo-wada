@@ -9,7 +9,8 @@
   "private": true,
   "scripts": {
     "dev": "webpack-dev-server --mode development --open",
-    "build": "webpack --mode production"
+    "build": "webpack --mode production",
+    "deploy": "webpack --mode production && gh-pages -d dist"
   },
   "babel": {
     "presets": [
@@ -50,6 +51,7 @@
     "babel-preset-stage-2": "^6.24.1",
     "clean-webpack-plugin": "^0.1.19",
     "copy-webpack-plugin": "^4.5.2",
+    "gh-pages": "^6.3.0",
     "html-webpack-plugin": "^5.6.0",
     "react-hot-loader": "^4.3.4",
     "webpack": "^5.92.1",
