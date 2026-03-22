@@ -391,5 +391,6 @@ export {
   SmallLink,
   ComboTitle,
   ComboHex,
-  animationFadeUp
+  animationFadeUp,
+  microType
 }

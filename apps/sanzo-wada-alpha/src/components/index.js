@@ -1,6 +1,8 @@
 // COMPONENTS
 import ColorTable from './ColorTable'
 import ColorSwatches from './ColorSwatches'
+import CombinationsList from './CombinationsList'
+import ComboCard from './ComboCard'
 import SwatchHeader from './SwatchHeader'
 import Title from './Title'
 import CopyHex from './CopyHex'
@@ -13,6 +15,8 @@ export {
   ColorTable,
   withStore,
   ColorSwatches,
+  CombinationsList,
+  ComboCard,
   swatchData,
   SwatchHeader,
   comboData,
