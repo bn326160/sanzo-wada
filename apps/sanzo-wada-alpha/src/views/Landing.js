@@ -30,6 +30,9 @@ const Landing = (props) => {
           <ButtonHref href="/assets/colors.json">
             <span>JSON {isDesktop && `API`}</span>
           </ButtonHref>
+          <ButtonLink to={'/sikkens'}>
+            <span>{isDesktop ? `Sikkens Lookup` : `Sikkens`}</span>
+          </ButtonLink>
           <ButtonLink to={'/about'}>
             <span>ABOUT</span>
           </ButtonLink>
