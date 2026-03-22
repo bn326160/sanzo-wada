@@ -313,7 +313,9 @@ const buttonStyle = css`
   border-radius: 1.5rem;
   will-change: background-color;
   transition: background-color 250ms ease;
-  width: 10.5rem;
+  width: auto;
+  min-width: 10.5rem;
+  padding: 0 1.5rem;
   text-decoration: none;
   span {
     padding-top: 2px;
