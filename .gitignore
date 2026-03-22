@@ -1,0 +1,16 @@
+.idea
+.DS_Store
+node_modules
+.turbo
+*.log
+.next
+dist
+dist-ssr
+*.local*
+.cache
+server/dist
+public/dist
+coverage
+.nvmrc
+.vercel
+**/nodejs.html
