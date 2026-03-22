@@ -5,8 +5,10 @@ import Routes from './Routes'
 class App extends React.Component {
   constructor(props) {
     super(props);
-    this.props.history.listen(() => {
-      window.scrollTo(0, 0)
+    this.props.history.listen((location, action) => {
+      if (action === 'PUSH') {
+        window.scrollTo(0, 0)
+      }
     })
   }
   componentWillMount() {
