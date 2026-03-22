@@ -20,11 +20,12 @@ const returnSlug = (title) => {
   return title.replace('/', '').replace(/\s+/g, '-').toLowerCase()
 }
 
-export default (swatches, precomputedByIndex) => {
+export default (swatches, precomputedBySlug) => {
   let colorList = []
   swatches.forEach((e, i) => {
     const index = i + 1
-    const precomputed = precomputedByIndex && precomputedByIndex[index]
+    const slug = returnSlug(e.name)
+    const precomputed = precomputedBySlug && precomputedBySlug[slug]
 
     let hex, rgb
     if (precomputed) {

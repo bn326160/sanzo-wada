@@ -22,6 +22,9 @@ module.exports = {
     filename: '[name].[hash].js',
     publicPath: '/'
   },
+  devServer: {
+    historyApiFallback: true,
+  },
   plugins: [
     new HtmlWebpackPlugin({
       template: './index.html'

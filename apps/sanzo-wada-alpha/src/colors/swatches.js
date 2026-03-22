@@ -24,21 +24,21 @@ const swatchLists = [
   swatches_f
 ]
 
-// Build a lookup map from precomputed colors (with accurate ICC profile conversions)
-const precomputedByIndex = {}
+// Build a lookup map from precomputed colors keyed by slug (stable identifier)
+const precomputedBySlug = {}
 precomputedColors.forEach(c => {
-  precomputedByIndex[c.index] = c
+  precomputedBySlug[c.slug] = c
 })
 
 let list = []
 swatchLists.forEach((e) => {
   const listObject = {
-    "swatches": colors(e, precomputedByIndex),
+    "swatches": colors(e, precomputedBySlug),
   }
   list.push(listObject)
 })
 
-const swatchArrayAll = colors(_.flatten(swatchLists), precomputedByIndex)
+const swatchArrayAll = colors(_.flatten(swatchLists), precomputedBySlug)
 const swatchArray = list 
 
 export {
